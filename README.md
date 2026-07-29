@@ -1,82 +1,89 @@
-# Gestor de Gastos (CLI)
+# Expense Manager (CLI)
 
-Aplicación de consola escrita en TypeScript para registrar gastos y consultar totales, con persistencia en un archivo `gastos.json` local.
+Console application written in TypeScript for logging expenses and querying totals, with persistence in a local `expenses.json` file.
 
-## Instalación
+## Installation
 
 ```bash
 npm install
 npm run build
 ```
 
-## Uso
+## Usage
 
-Durante desarrollo (sin compilar), puedes usar:
-
-```bash
-npm run dev -- <comando> [opciones]
-```
-
-O tras compilar (`npm run build`):
+During development (without compiling), you can use:
 
 ```bash
-npm start -- <comando> [opciones]
-# o, si enlazas el bin globalmente:
-gastos <comando> [opciones]
+npm run dev -- <command> [options]
 ```
 
-### Comandos disponibles
+Or after building (`npm run build`):
 
-**Agregar un gasto**
 ```bash
-npm run dev -- add "Supermercado" 45.50 -c Alimentación
-npm run dev -- agregar "Netflix" 12.99 --categoria Suscripciones
+npm start -- <command> [options]
+# or, if you link the bin globally:
+expenses <command> [options]
 ```
-Si no se indica `-c/--categoria`, se usa "General" por defecto.
 
-**Listar gastos**
+### Available Commands
+
+**Add an expense**
+
+```bash
+npm run dev -- add "Groceries" 45.50 -c Food
+npm run dev -- add "Netflix" 12.99 --category Subscriptions
+```
+
+If `-c/--category` is not provided, "General" is used by default.
+
+**List expenses**
+
 ```bash
 npm run dev -- list
-npm run dev -- list -c Alimentación
+npm run dev -- list -c Food
 ```
 
-**Ver el total**
+**View the total**
+
 ```bash
 npm run dev -- total
-npm run dev -- total -c Suscripciones
+npm run dev -- total -c Subscriptions
 ```
 
-**Resumen por categoría**
+**Summary by category**
+
 ```bash
-npm run dev -- categorias
+npm run dev -- categories
 ```
 
-**Eliminar un gasto por ID**
+**Delete an expense by ID**
+
 ```bash
 npm run dev -- delete 3
 ```
 
-**Ayuda**
+**Help**
+
 ```bash
 npm run dev -- --help
 npm run dev -- add --help
 ```
 
-## Estructura del proyecto
+## Project Structure
 
 ```
-gestor-gastos/
+expense-manager/
 ├── src/
-│   ├── index.ts     # CLI y definición de comandos
-│   ├── storage.ts   # Lectura/escritura de gastos.json
-│   └── types.ts     # Interfaz Gasto
+│   ├── index.ts     # CLI and command definitions
+│   ├── storage.ts   # Reading/writing expenses.json
+│   └── types.ts     # Expense interface
 ├── package.json
 ├── tsconfig.json
-└── gastos.json      # Se crea automáticamente al agregar el primer gasto
+└── expenses.json    # Automatically created when the first expense is added
 ```
 
-## Notas
+## Notes
 
-- Los datos se guardan en `gastos.json` en el directorio desde donde ejecutes el comando.
-- Los montos se validan: deben ser números positivos.
-- Cada gasto guarda automáticamente la fecha y hora de registro.
+- Data is saved in `expenses.json` in the directory from which you run the command.
+- Amounts are validated: they must be positive numbers.
+- Each expense automatically stores the date and time it was recorded.
