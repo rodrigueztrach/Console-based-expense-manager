@@ -21,3 +21,8 @@ export interface GastoRecurrente {
   activo: boolean;
   ultimoMesGenerado?: string; // "YYYY-MM" del último mes en que se generó un gasto
 }
+
+export interface FiltrosFecha {
+  desde?: string; // YYYY-MM-DD
+  hasta?: string; // YYYY-MM-DD
+}
