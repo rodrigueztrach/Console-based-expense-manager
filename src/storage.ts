@@ -1,4 +1,4 @@
-mport * as fs from "fs";
+import * as fs from "fs";
 import * as path from "path";
 import { Gasto } from "./types";
  
@@ -39,4 +39,3 @@ export function mesActual(referencia: Date = new Date()): string {
   const month = String(referencia.getMonth() + 1).padStart(2, "0");
   return `${year}-${month}`;
 }
- 
